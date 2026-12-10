@@ -21,6 +21,28 @@ app.get('/lessons', async (req, res) => {
   res.json(lessons);
 });
 
+// Static file middleware: serves lesson images, or an error if missing
+const path = require('path');
+app.use('/images', express.static(path.join(__dirname, 'images')));
+app.use('/images', (req, res) => {
+  res.status(404).json({ error: 'Image not found' });
+});
+
+// POST /orders: saves a new order
+app.post('/orders', async (req, res) => {
+  const result = await db.collection('orders').insertOne(req.body);
+  res.json({ message: 'Order saved', id: result.insertedId });
+});
+
+// PUT /lessons/:id: updates any attribute of a lesson
+app.put('/lessons/:id', async (req, res) => {
+  const result = await db.collection('lessons').updateOne(
+    { _id: new ObjectId(req.params.id) },
+    { $set: req.body }
+  );
+  res.json({ message: 'Lesson updated', matched: result.matchedCount });
+});
+
 client.connect().then(() => {
   db = client.db('afterschool');
   console.log('Connected to MongoDB');

@@ -64,6 +64,18 @@ app.get('/search', async (req, res) => {
   );
   res.json(results);
 });
+// PUT /lessons/:id: updates any attribute of a lesson
+app.put('/lessons/:id', async (req, res) => {
+  try {
+    const result = await db.collection('lessons').updateOne(
+      { _id: new ObjectId(req.params.id) },
+      { $set: req.body }
+    );
+    res.json({ message: 'Lesson updated', matched: result.matchedCount });
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid lesson id' });
+  }
+});
 
 client.connect().then(() => {
   db = client.db('afterschool');

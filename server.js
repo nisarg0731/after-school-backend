@@ -85,6 +85,10 @@ app.post('/orders', async (req, res) => {
     res.status(500).json({ error: 'Could not save order' });
   }
 });
+// Any other route: not found
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found' });
+});
 
 client.connect().then(() => {
   db = client.db('afterschool');

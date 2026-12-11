@@ -52,7 +52,18 @@ app.get('/enrolment/:lessonid', async (req, res) => {
   });
   res.json({ lessonId: id, enrolment: count });
 });
-
+// GET /search?q=...: searches topic, location, price and space
+app.get('/search', async (req, res) => {
+  const q = (req.query.q || '').toLowerCase();
+  const lessons = await db.collection('lessons').find({}).toArray();
+  const results = lessons.filter(lesson =>
+    lesson.topic.toLowerCase().includes(q) ||
+    lesson.location.toLowerCase().includes(q) ||
+    String(lesson.price).includes(q) ||
+    String(lesson.space).includes(q)
+  );
+  res.json(results);
+});
 
 client.connect().then(() => {
   db = client.db('afterschool');

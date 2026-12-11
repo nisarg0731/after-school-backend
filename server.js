@@ -42,6 +42,17 @@ app.put('/lessons/:id', async (req, res) => {
   );
   res.json({ message: 'Lesson updated', matched: result.matchedCount });
 });
+// GET /enrolment/:lessonid: how many spaces of a lesson have been bought
+app.get('/enrolment/:lessonid', async (req, res) => {
+  const id = req.params.lessonid;
+  const orders = await db.collection('orders').find({ lessonIDs: id }).toArray();
+  let count = 0;
+  orders.forEach(order => {
+    order.lessonIDs.forEach(lessonId => { if (lessonId === id) count++; });
+  });
+  res.json({ lessonId: id, enrolment: count });
+});
+
 
 client.connect().then(() => {
   db = client.db('afterschool');

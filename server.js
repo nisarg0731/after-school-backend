@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());          // allow requests from GitHub Pages
 app.use(express.json());  // read JSON sent in POST/PUT requests
 
-// Logger middleware: prints every request to the console
+// Logger middleware: prints date/time, HTTP method and URL of every request
 app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
   next();

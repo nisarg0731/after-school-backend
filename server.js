@@ -76,6 +76,15 @@ app.put('/lessons/:id', async (req, res) => {
     res.status(400).json({ error: 'Invalid lesson id' });
   }
 });
+// POST /orders: saves a new order
+app.post('/orders', async (req, res) => {
+  try {
+    const result = await db.collection('orders').insertOne(req.body);
+    res.json({ message: 'Order saved', id: result.insertedId });
+  } catch (err) {
+    res.status(500).json({ error: 'Could not save order' });
+  }
+});
 
 client.connect().then(() => {
   db = client.db('afterschool');
